@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Room Booking
 
-## Getting Started
+A portfolio project for finding and booking meeting rooms. Browse the catalog with filters, or describe the meeting to an AI assistant and confirm a booking from the chat.
 
-First, run the development server:
+## What you can do
 
-```bash
+- Find rooms by date, time, duration, capacity, equipment, and hourly price.
+- View room photos, availability, and the total before booking.
+- Sign in with an existing account or use one-click demo sign-in when configured.
+- Review and cancel upcoming bookings in **My bookings**.
+- Ask the assistant to search and select a room. The booking card requires explicit confirmation before the server creates a reservation.
+
+The booking calendar uses UTC. Rooms are open Monday through Friday from 08:00 to 18:00. Prices are displayed in EUR. The app does not process payments.
+
+## Run locally
+
+Use Node.js 24 and npm. The app uses Next.js, TypeScript, Tailwind CSS, Supabase, and the OpenAI Responses API.
+
+```sh
+npm ci
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Fill in `.env.local` before starting the server, then open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anon key for sessions and database access under RLS |
+| `OPENAI_API_KEY` | Server-side key for the assistant |
+| `DEMO_ACCOUNT_EMAIL`, `DEMO_ACCOUNT_PASSWORD` | Optional credentials for an existing Supabase Auth demo user. Set both to show the demo button. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Database and seed data
 
-## Learn More
+Local development currently requires a Supabase project with the app schema already installed. The repository includes room data, but it does not yet include a complete database migration. A fresh Supabase project needs the `rooms` and `bookings` tables, row-level security policies, and the `search_available_rooms` and `get_room_busy_intervals` functions. Booking policies must restrict reads and changes to the owner, and the database must prevent overlapping confirmed bookings.
 
-To learn more about Next.js, take a look at the following resources:
+Once the schema is in place, run [public/rooms.seed.sql](public/rooms.seed.sql) to add the sample rooms. It uses fixed IDs and preserves existing rows on reruns. Photos are served from `public/rooms/`. The seed contains no bookings. You can create sample bookings through the UI on upcoming weekdays so the demo remains relevant as dates change.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## How the assistant works
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The chat submits each turn to a Next.js Server Action. The model can ask the server to search for rooms or select from the current search results. The server validates the search parameters, runs the database query, and sends the tool result back to the model. The app stores the current search and selection separately from model conversation history. The same server booking action handles room-page and chat confirmations.
 
-## Deploy on Vercel
+| Path | Contents |
+| --- | --- |
+| `app/` | Routes and shared layout |
+| `features/rooms/` | Catalog, filters, availability, and room details |
+| `features/bookings/` | Reservation actions and booking history |
+| `features/assistant/` | Chat UI, Responses API loop, and booking proposals |
+| `features/auth/`, `lib/supabase/` | Sign-in, sessions, and Supabase clients |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Verify and deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```sh
+npm run lint
+npm run build
+```
+
+The app can run on a Next.js host such as Vercel. Set the same environment variables for the deployment. Set up a separate demo Supabase project and configure server-side usage limits for the assistant before exposing a deployment with a paid API key.

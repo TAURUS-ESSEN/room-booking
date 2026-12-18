@@ -13,6 +13,14 @@
 # testing
 /coverage
 
+# local learning materials
+/learning/
+/.agents/skills/teach/
+/.codex-attachments/
+/backups/
+/skills-lock.json
+/features/rooms/components/filters/FilterByPrice copy.tsx
+
 # next.js
 /.next/
 /out/
@@ -32,6 +40,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel

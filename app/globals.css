@@ -1,26 +1,179 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #faf6ef;
+  color: #171914;
+  font-family: var(--font-body), Arial, sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading), Arial, sans-serif;
+  font-weight: 600;
+}
+
+a:focus-visible, button:focus-visible {
+  outline: 2px solid #526a3b;
+  outline-offset: 5px;
+}
+
+nav.site-navigation {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 24px;
+  width: calc(100% - 8vw);
+  max-width: 1416px;
+  min-height: 58px;
+  margin: 0 auto;
+  padding: 0 10px;
+  border-bottom: 1px solid #d3c9ba;
+  font-family: var(--font-heading), Arial, sans-serif;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.site-navigation .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  font-family: var(--font-heading), Arial, sans-serif;
+  font-weight: 600;
+  font-size: 27px;
+  color: #171914;
+}
+
+textarea {
+  border: 1px solid gray;
+
+}
+
+.site-navigation .logo svg { color: #243b24; }
+.navigation-links { display: flex; align-items: stretch; gap: 32px; align-self: stretch; }
+.navigation-links a,
+.navigation-links span { display: flex; align-items: center; padding: 12px 8px; font-family: inherit; font-size: 16px; font-weight: 600; }
+.navigation-links .menuLink { color: #44423b; }
+.navigation-links .activeMenuLink { border-bottom: 3px solid #24361e; color: #171914; }
+.navigation-account { display: flex; justify-content: flex-end; align-items: center; gap: 28px; }
+.navigation-sign-in { font-family: inherit; font-weight: 600; font-size: 16px; }
+.navigation-explore { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; border-radius: 4px; background: #24361e; color: #fffaf2; font-size: 14px; }
+.navigation-explore:hover { background: #354b2c; }
+.site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 8px 28px; width: calc(100% - 8vw); max-width: 1416px; margin: auto auto 0; padding: 16px 0 24px; border-top: 1px solid #d3c9ba; color: #4d4b43; font-size: 13px; }
+.site-footer-credit { display: inline-flex; align-items: center; gap: 3px; color: #244932; font-weight: 500; text-underline-offset: 4px; }
+.site-footer-credit:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  nav.site-navigation { gap: 16px; }
+  .navigation-links { gap: 12px; }
+  .navigation-account { gap: 12px; }
+  .navigation-explore { display: none; }
+}
+
+@media (max-width: 640px) {
+  nav.site-navigation { width: calc(100% - 32px); grid-template-columns: 1fr auto; gap: 0 12px; padding: 12px 0 0; }
+  .site-navigation .logo { font-size: 23px; gap: 8px; }
+  .site-navigation .logo svg { width: 28px; }
+  .navigation-links { grid-row: 2; grid-column: 1 / -1; justify-content: center; margin-top: 8px; }
+  .navigation-links a,
+  .navigation-links span { font-size: 15px; }
+  .navigation-account { grid-row: 1; grid-column: 2; font-size: 12px; }
+  .navigation-account > span { flex-wrap: wrap; justify-content: flex-end; max-width: 150px; }
+  .site-footer { width: calc(100% - 32px); flex-direction: column; align-items: flex-start; gap: 8px; padding-bottom: 112px; font-size: 12px; }
+}
+
+nav {
+  @apply p-2 flex items-center justify-between border-b border-gray-400;
+}
+
+.logo {
+  @apply text-xl font-medium;
+}
+
+.menuLink {
+  @apply text-gray-400;
+}
+
+.activeMenuLink {
+  @apply text-black border-b border-gray-600 font-medium;
+}
+
+.roomCard {
+  @apply max-w-100 border border-gray-300 rounded;
+}
+
+.cardImage {
+  @apply h-20 w-100 bg-gray-50;
+}
+
+.equipmentLabel {
+  @apply p-2 text-xs rounded-full bg-gray-200;
+}
+
+.searchBtn {
+  @apply p-3 bg-emerald-600 text-white rounded hover:bg-emerald-800 duration-300;
+}
+
+.searchBlock {
+  @apply flex flex-col gap-1 border-r p-2 border-gray-200;
+}
+
+input[type="date"],
+select {
+  @apply p-1 border border-gray-300 rounded;
+}
+
+.error {
+  @apply text-sm text-red-500 font-semibold;
+}
+
+.roomTitle {
+  @apply text-3xl font-semibold;
+}
+
+.cancelBtn {
+  @apply p-1 text-sm bg-amber-200 border rounded hover:bg-amber-300  hover:text-blue-800 hover:font-medium duration-300
+}
+
+.signInBtn {
+  @apply p-1 border bg-blue-800 text-white hover:bg-blue-500 duration-300 rounded;
+}
+
+table th,
+table td {
+  @apply px-2;
+}
+
+.archived {
+  @apply text-gray-400;
+}
+
+
+.price-range-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+
+.price-range-input::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #d97706;
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.price-range-input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: #d97706;
+  pointer-events: auto;
+  cursor: grab;
 }

@@ -1,69 +1,81 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowUpRight, Search, CalendarDays, Layers } from "lucide-react";
+import "./home.css";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <main className="homepage">
+      <section className="home-hero" aria-labelledby="home-title">
         <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="/hero.jpg"
+          alt="A sunlit meeting room with a wooden conference table"
+          fill
           priority
+          sizes="(max-width: 1536px) 92vw, 1416px"
+          className="home-hero-image"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+        <div className="home-hero-content">
+          <h1 id="home-title">
+            Space to think.
+            <br />
+            <em>Room to meet.</em>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+          <p>Find and book a meeting room that works for you.</p>
+          <div className="home-hero-actions">
+            <Link href="/rooms" className="home-primary-link">
+              Find your room <ArrowUpRight size={22} aria-hidden="true" />
+            </Link>
+            <Link href="/login" className="home-demo-link">
+              Try the demo
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <p className="home-caption">Meeting spaces, thoughtfully chosen.</p>
+      </section>
+
+      <div className="home-office-info">
+        <span>One office</span>
+        <span>Monday–Friday · 08:00–18:00 UTC</span>
+        <span>Hourly bookings</span>
+      </div>
+
+      <section className="home-features" aria-labelledby="features-title">
+        <div className="home-features-intro">
+          <h2 id="features-title">
+            A considered way
+            <br />
+            to book.
+          </h2>
+          <p>Find the right setting. Make the time yours.</p>
         </div>
-      </main>
-    </div>
+        <div className="home-feature-list">
+          <div className="home-feature">
+            <Search size={32} strokeWidth={1.5} aria-hidden="true" />
+            <h3>Discover your space</h3>
+            <p>Filter by capacity, equipment and hourly price.</p>
+          </div>
+          <div className="home-feature">
+            <CalendarDays size={32} strokeWidth={1.5} aria-hidden="true" />
+            <h3>Choose your time</h3>
+            <p>Check availability and review the total before booking.</p>
+          </div>
+          <div className="home-feature">
+            <Layers size={32} strokeWidth={1.5} aria-hidden="true" />
+            <h3>Keep plans flexible</h3>
+            <p>View your bookings and cancel upcoming reservations.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-assistant" aria-labelledby="assistant-title">
+        <div className="home-assistant-intro">
+          <p className="home-eyebrow">AI assistant</p>
+          <h2 id="assistant-title">A little help finding your next space.</h2>
+          <p>An AI assistant for room search and booking.</p>
+        </div>
+        <blockquote>“A room for six, tomorrow at 10 AM.”</blockquote>
+      </section>
+    </main>
   );
 }

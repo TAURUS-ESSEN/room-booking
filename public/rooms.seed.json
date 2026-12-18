@@ -1,0 +1,134 @@
+[
+  {
+    "id": "10000000-0000-4000-8000-000000000001",
+    "name": "Birch",
+    "description": "A quiet room for one-to-one meetings and focused conversations.",
+    "capacity": 2,
+    "equipment": [
+      "whiteboard"
+    ],
+    "images": [
+      "/rooms/birch/main.jpg",
+      "/rooms/birch/view-1.jpg",
+      "/rooms/birch/view-2.jpg"
+    ],
+    "hourlyRateCents": 1000,
+    "isActive": true
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000002",
+    "name": "Maple",
+    "description": "A bright meeting room for small team discussions.",
+    "capacity": 4,
+    "equipment": [
+      "display",
+      "whiteboard"
+    ],
+    "images": [
+      "/rooms/maple/main.jpg",
+      "/rooms/maple/view-1.jpg",
+      "/rooms/maple/view-2.jpg"
+    ],
+    "hourlyRateCents": 1800,
+    "isActive": true
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000003",
+    "name": "Cedar",
+    "description": "A comfortable room equipped for hybrid meetings.",
+    "capacity": 6,
+    "equipment": [
+      "display",
+      "video_conferencing",
+      "whiteboard"
+    ],
+    "images": [
+      "/rooms/cedar/main.jpg",
+      "/rooms/cedar/view-1.jpg",
+      "/rooms/cedar/view-2.jpg"
+    ],
+    "hourlyRateCents": 2500,
+    "isActive": true
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000004",
+    "name": "Oak",
+    "description": "A spacious room for presentations and project reviews.",
+    "capacity": 8,
+    "equipment": [
+      "projector",
+      "whiteboard"
+    ],
+    "images": [
+      "/rooms/oak/main.jpg",
+      "/rooms/oak/view-1.jpg",
+      "/rooms/oak/view-2.jpg"
+    ],
+    "hourlyRateCents": 3200,
+    "isActive": true
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000005",
+    "name": "Willow",
+    "description": "An informal space for brainstorming and creative workshops.",
+    "capacity": 6,
+    "equipment": [
+      "whiteboard"
+    ],
+    "images": [
+      "/rooms/willow/main.jpg",
+      "/rooms/willow/view-1.jpg",
+      "/rooms/willow/view-2.jpg"
+    ],
+    "hourlyRateCents": 2200,
+    "isActive": true
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000006",
+    "name": "Pine",
+    "description": "A compact room for interviews and remote calls.",
+    "capacity": 4,
+    "equipment": [
+      "display",
+      "video_conferencing"
+    ],
+    "images": [
+      "/rooms/pine/main.jpg",
+      "/rooms/pine/view-1.jpg",
+      "/rooms/pine/view-2.jpg"
+    ],
+    "hourlyRateCents": 2000,
+    "isActive": true
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000007",
+    "name": "Elm",
+    "description": "A large conference room for team planning and client presentations.",
+    "capacity": 12,
+    "equipment": [
+      "projector",
+      "video_conferencing",
+      "whiteboard"
+    ],
+    "images": [
+      "/rooms/elm/main.jpg",
+      "/rooms/elm/view-1.jpg",
+      "/rooms/elm/view-2.jpg"
+    ],
+    "hourlyRateCents": 4500,
+    "isActive": true
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000008",
+    "name": "Aspen",
+    "description": "A meeting room temporarily closed for maintenance.",
+    "capacity": 8,
+    "equipment": [
+      "display",
+      "whiteboard"
+    ],
+    "images": [],
+    "hourlyRateCents": 3000,
+    "isActive": false
+  }
+]
