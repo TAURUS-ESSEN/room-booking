@@ -1,5 +1,7 @@
 # Room Booking with an AI Assistant
 
+[Live demo](https://room-booking-kappa-liard.vercel.app)
+
 A portfolio project for finding and booking meeting rooms. Describe a meeting in chat and the AI assistant checks room availability in Supabase through OpenAI tool calling. You can also browse rooms and book from the catalog.
 
 ## AI room booking assistant
